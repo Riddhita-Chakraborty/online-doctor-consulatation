@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocConnect - Online Healthcare Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border-radius: 15px;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.primary {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Landing Page */
+        .hero {
+            text-align: center;
+            color: white;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            background: white;
+            color: #667eea;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Login/Register Form */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .auth-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .auth-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .auth-switch a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Doctor List */
+        .doctors-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .doctors-header h2 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            font-size: 1rem;
+            min-width: 250px;
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .doctor-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+
+        .doctor-info h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .doctor-rating {
+            color: #ffa500;
+            font-size: 0.9rem;
+        }
+
+        .doctor-details {
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .detail-item strong {
+            margin-right: 10px;
+            color: #333;
+        }
+
+        .availability {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .availability.busy {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .select-doctor-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-doctor-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Subscription Plans */
+        .plans-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .plans-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .plans-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .plan-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .plan-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .plan-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            border-bottom-left-radius: 15px;
+        }
+
+        .plan-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .plan-period {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .plan-features li.unavailable {
+            color: #ccc;
+            text-decoration: line-through;
+        }
+
+        .plan-features li.unavailable::before {
+            content: '✗';
+            color: #f44336;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .selected-doctor-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .selected-doctor-info h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .search-input {
+                min-width: auto;
+                width: 100%;
+            }
+            
+            .plan-card.featured {
+                transform: none;
+            }
+            
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav">
+        <div class="nav-container">
+            <div class="logo">DocConnect</div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="showPage('landing')">Home</button>
+                <button class="nav-btn" onclick="showPage('login')">Login</button>
+                <button class="nav-btn primary" onclick="showPage('register')">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing" class="page active">
+            <div class="hero">
+                <h1>Your Health, Our Priority</h1>
+                <p>Connect with certified doctors online, get professional medical advice, and manage your health with our comprehensive subscription plans.</p>
+                <button class="hero-btn" onclick="showPage('login')">Get Started Today</button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🩺</div>
+                    <h3>Expert Doctors</h3>
+                    <p>Access to board-certified physicians across various specialties, available 24/7 for your medical needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Instant Consultations</h3>
+                    <p>Get immediate medical advice through chat, video calls, or phone consultations with qualified professionals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Digital Health Records</h3>
+                    <p>Keep track of your health history, prescriptions, and medical reports all in one secure digital platform.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💊</div>
+                    <h3>Prescription Services</h3>
+                    <p>Get prescriptions delivered to your doorstep and manage your medications with our pharmacy partners.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Health Monitoring</h3>
+                    <p>Real-time health tracking, regular check-ups, and personalized health insights to keep you healthy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚨</div>
+                    <h3>Emergency Support</h3>
+                    <p>24/7 emergency medical assistance and priority support when you need it the most.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Welcome Back</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                    </form>
+                    <div class="auth-switch">
+                        Don't have an account? <a href="#" onclick="showPage('register')">Sign up here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register" class="page">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Create Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPhone">Phone Number</label>
+                            <input type="tel" id="registerPhone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" name="password" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Create Account</button>
+                    </form>
+                    <div class="auth-switch">
+                        Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Doctors List Page -->
+        <div id="doctors" class="page">
+            <div class="doctors-header">
+                <h2>Choose Your Doctor</h2>
+                <p>Select from our network of certified healthcare professionals</p>
+                <div class="search-filter">
+                    <input type="text" class="search-input" placeholder="Search doctors by name or specialty..." id="doctorSearch">
+                    <select class="filter-select" id="specialtyFilter">
+                        <option value="">All Specialties</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="dermatology">Dermatology</option>
+                        <option value="neurology">Neurology</option>
+                        <option value="pediatrics">Pediatrics</option>
+                        <option value="psychiatry">Psychiatry</option>
+                        <option value="general">General Medicine</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Doctors will be populated here -->
+            </div>
+        </div>
+
+        <!-- Subscription Plans Page -->
+        <div id="subscription" class="page">
+            <div class="selected-doctor-info" id="selectedDoctorInfo" style="display: none;">
+                <h3>Selected Doctor: <span id="selectedDoctorName"></span></h3>
+                <p>Specialty: <span id="selectedDoctorSpecialty"></span></p>
+            </div>
+            
+            <div class="plans-header">
+                <h2>Choose Your Plan</h2>
+                <p>Select the perfect healthcare plan that fits your needs</p>
+            </div>
+
+            <div class="plans-container">
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Basic</h3>
+                        <div class="plan-price">$29</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>24/7 Chat Support</li>
+                        <li>Basic Health Monitoring</li>
+                        <li>Monthly Health Reports</li>
+                        <li>Email Consultations</li>
+                        <li class="unavailable">Video Consultations</li>
+                        <li class="unavailable">Prescription Services</li>
+                        <li class="unavailable">Emergency Support</li>
+                    </ul>
+                    <button class="subscribe-btn" onclick="selectPlan('basic', 29)">Subscribe Now</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Professional</h3>
+                        <div class="plan-price">$79</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>24/7 Chat Support</li>
+                        <li>Advanced Health Monitoring</li>
+                        <li>Weekly Health Reports</li>
+                        <li>Email & Phone Consultations</li>
+                        <li>Video Consultations (4/month)</li>
+                        <li>Basic Prescription Services</li>
+                        <li class="unavailable">Emergency Support</li>
+                    </ul>
+                    <button class="subscribe-btn" onclick="selectPlan('professional', 79)">Subscribe Now</button>
+                </div>
+
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3 class="plan-name">Premium</h3>
+                        <div class="plan-price">$129</div>
+                        <div class="plan-period">per month</div>
+                    </div>
+                    <ul class="plan-features">
+                        <li>24/7 Priority Support</li>
+                        <li>Premium Health Monitoring</li>
+                        <li>Real-time Health Alerts</li>
+                        <li>Unlimited Consultations</li>
+                        <li>Unlimited Video Calls</li>
+                        <li>Full Prescription Services</li>
+                        <li>24/7 Emergency Support</li>
+                    </ul>
+                    <button class="subscribe-btn" onclick="selectPlan('premium', 129)">Subscribe Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample doctors data
+        const doctors = [
+            {
+                id: 1,
+                name: "Dr. Sarah Johnson",
+                specialty: "cardiology",
+                experience: "15 years",
+                rating: 4.9,
+                reviews: 234,
+                availability: "available",
+                consultation: "$50",
+                education: "Harvard Medical School",
+                languages: ["English", "Spanish"]
+            },
+            {
+                id: 2,
+                name: "Dr. Michael Chen",
+                specialty: "dermatology",
+                experience: "12 years",
+                rating: 4.8,
+                reviews: 187,
+                availability: "available",
+                consultation: "$45",
+                education: "Stanford Medical School",
+                languages: ["English", "Mandarin"]
+            },
+            {
+                id: 3,
+                name: "Dr. Emily Rodriguez",
+                specialty: "pediatrics",
+                experience: "10 years",
+                rating: 4.9,
+                reviews: 312,
+                availability: "busy",
+                consultation: "$55",
+                education: "Johns Hopkins University",
+                languages: ["English", "Spanish", "Portuguese"]
+            },
+            {
+                id: 4,
+                name: "Dr. David Kumar",
+                specialty: "neurology",
+                experience: "18 years",
+                rating: 4.7,
+                reviews: 156,
+                availability: "available",
+                consultation: "$65",
+                education: "Mayo Clinic College",
+                languages: ["English", "Hindi"]
+            },
+            {
+                id: 5,
+                name: "Dr. Lisa Thompson",
+                specialty: "psychiatry",
+                experience: "14 years",
+                rating: 4.8,
+                reviews: 203,
+                availability: "available",
+                consultation: "$60",
+                education: "UCLA Medical Center",
+                languages: ["English"]
+            },
+            {
+                id: 6,
+                name: "Dr. James Wilson",
+                specialty: "general",
+                experience: "20 years",
+                rating: 4.6,
+                reviews: 445,
+                availability: "available",
+                consultation: "$40",
+                education: "Columbia University",
+                languages: ["English", "French"]
+            }
+        ];
+
+        let selectedDoctor = null;
+        let currentUser = null;
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Load doctors if navigating to doctors page
+            if (pageId === 'doctors') {
+                loadDoctors();
+            }
+        }
+
+        // Load and display doctors
+        function loadDoctors() {
+            const doctorsGrid = document.getElementById('doctorsGrid');
+            doctorsGrid.innerHTML = '';
+            
+            doctors.forEach(doctor => {
+                const doctorCard = createDoctorCard(doctor);
+                doctorsGrid.appendChild(doctorCard);
+            });
+        }
+
+        // Create doctor card element
+        function createDoctorCard(doctor) {
+            const card = document.createElement('div');
+            card.className = 'doctor-card';
+            
+            const specialtyName = doctor.specialty.charAt(0).toUpperCase() + doctor.specialty.slice(1);
+            const initials = doctor.name.split(' ').map(n => n[0]).join('');
+            const stars = '★'.repeat(Math.floor(doctor.rating)) + '☆'.repeat(5 - Math.floor(doctor.rating));
+            
+            card.innerHTML = `
+                <div class="doctor-header">
+                    <div class="doctor-avatar">${initials}</div>
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <div class="doctor-specialty">${specialtyName}</div>
+                        <div class="doctor-rating">${stars} ${doctor.rating} (${doctor.reviews} reviews)</div>
+                    </div>
+                </div>
+                
+                <div class="doctor-details">
+                    <div class="detail-item">
+                        <strong>Experience:</strong> ${doctor.experience}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Education:</strong> ${doctor.education}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Consultation Fee:</strong> ${doctor.consultation}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Languages:</strong> ${doctor.languages.join(', ')}
+                    </div>
+                    <div class="detail-item">
+                        <strong>Status:</strong> <span class="availability ${doctor.availability}">${doctor.availability === 'available' ? 'Available' : 'Busy'}</span>
+                    </div>
+                </div>
+                
+                <button class="select-doctor-btn" onclick="selectDoctor(${doctor.id})" ${doctor.availability === 'busy' ? 'disabled' : ''}>
+                    ${doctor.availability === 'available' ? 'Select Doctor' : 'Currently Unavailable'}
+                </button>
+            `;
+            
+            return card;
+        }
+
+        // Select doctor and proceed to subscription
+        function selectDoctor(doctorId) {
+            selectedDoctor = doctors.find(d => d.id === doctorId);
+            
+            if (selectedDoctor) {
+                // Update selected doctor info
+                document.getElementById('selectedDoctorName').textContent = selectedDoctor.name;
+                document.getElementById('selectedDoctorSpecialty').textContent = selectedDoctor.specialty.charAt(0).toUpperCase() + selectedDoctor.specialty.slice(1);
+                document.getElementById('selectedDoctorInfo').style.display = 'block';
+                
+                // Navigate to subscription page
+                showPage('subscription');
+            }
+        }
+
+        // Search and filter doctors
+        function filterDoctors() {
+            const searchTerm = document.getElementById('doctorSearch').value.toLowerCase();
+            const selectedSpecialty = document.getElementById('specialtyFilter').value;
+            
+            const filteredDoctors = doctors.filter(doctor => {
+                const matchesSearch = doctor.name.toLowerCase().includes(searchTerm) || 
+                                    doctor.specialty.toLowerCase().includes(searchTerm);
+                const matchesSpecialty = !selectedSpecialty || doctor.specialty === selectedSpecialty;
+                
+                return matchesSearch && matchesSpecialty;
+            });
+            
+            const doctorsGrid = document.getElementById('doctorsGrid');
+            doctorsGrid.innerHTML = '';
+            
+            if (filteredDoctors.length === 0) {
+                doctorsGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: white; font-size: 1.2rem; padding: 40px;">No doctors found matching your criteria.</div>';
+                return;
+            }
+            
+            filteredDoctors.forEach(doctor => {
+                const doctorCard = createDoctorCard(doctor);
+                doctorsGrid.appendChild(doctorCard);
+            });
+        }
+
+        // Select subscription plan
+        function selectPlan(planType, price) {
+            if (!selectedDoctor) {
+                alert('Please select a doctor first!');
+                showPage('doctors');
+                return;
+            }
+            
+            if (!currentUser) {
+                alert('Please login first!');
+                showPage('login');
+                return;
+            }
+            
+            // Show confirmation dialog
+            const confirmMessage = `Confirm subscription:\n\nDoctor: ${selectedDoctor.name}\nSpecialty: ${selectedDoctor.specialty}\nPlan: ${planType.toUpperCase()}\nPrice: ${price}/month\n\nProceed with payment?`;
+            
+            if (confirm(confirmMessage)) {
+                processSubscription(planType, price);
+            }
+        }
+
+        // Process subscription (simulate payment)
+        function processSubscription(planType, price) {
+            // Simulate payment processing
+            const paymentData = {
+                doctor: selectedDoctor,
+                plan: planType,
+                price: price,
+                user: currentUser,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Show loading state
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+                color: white;
+                font-size: 1.5rem;
+            `;
+            loadingOverlay.innerHTML = 'Processing payment... Please wait';
+            document.body.appendChild(loadingOverlay);
+            
+            // Simulate payment delay
+            setTimeout(() => {
+                document.body.removeChild(loadingOverlay);
+                
+                // Success message
+                alert(`🎉 Subscription Successful!\n\nWelcome to DocConnect ${planType.toUpperCase()} plan!\n\nYou can now:\n• Chat with ${selectedDoctor.name}\n• Schedule appointments\n• Access your health dashboard\n\nTransaction ID: TXN${Date.now()}`);
+                
+                // Redirect to dashboard or reset
+                showDashboard();
+                
+                console.log('Subscription Data:', paymentData);
+            }, 2000);
+        }
+
+        // Show user dashboard after successful subscription
+        function showDashboard() {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Create and show dashboard
+            const container = document.querySelector('.container');
+            const dashboard = document.createElement('div');
+            dashboard.className = 'page active';
+            dashboard.innerHTML = `
+                <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <h2 style="color: #333; font-size: 2.5rem; margin-bottom: 10px;">Welcome to Your Health Dashboard</h2>
+                        <p style="color: #666; font-size: 1.1rem;">Manage your subscription and access medical services</p>
+                    </div>
+                    
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin-bottom: 30px; text-align: center;">
+                        <h3 style="color: #2e7d32; margin-bottom: 10px;">✅ Subscription Active</h3>
+                        <p style="color: #333;">Your doctor: <strong>${selectedDoctor.name}</strong> (${selectedDoctor.specialty})</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #667eea;">
+                            <h4 style="color: #333; margin-bottom: 10px;">💬 Start Chat</h4>
+                            <p style="color: #666;">Begin consultation with your doctor</p>
+                            <button style="margin-top: 10px; background: #667eea; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Open Chat</button>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #4CAF50;">
+                            <h4 style="color: #333; margin-bottom: 10px;">📹 Schedule Video Call</h4>
+                            <p style="color: #666;">Book a video consultation</p>
+                            <button style="margin-top: 10px; background: #4CAF50; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Schedule</button>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #ff9800;">
+                            <h4 style="color: #333; margin-bottom: 10px;">📊 Health Reports</h4>
+                            <p style="color: #666;">View your medical history</p>
+                            <button style="margin-top: 10px; background: #ff9800; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">View Reports</button>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #f44336;">
+                            <h4 style="color: #333; margin-bottom: 10px;">🚨 Emergency</h4>
+                            <p style="color: #666;">24/7 emergency support</p>
+                            <button style="margin-top: 10px; background: #f44336; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Emergency Call</button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="resetSystem()" style="background: #666; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer;">Start Over</button>
+                    </div>
+                </div>
+            `;
+            
+            container.appendChild(dashboard);
+        }
+
+        // Reset system to landing page
+        function resetSystem() {
+            selectedDoctor = null;
+            currentUser = null;
+            
+            // Remove dashboard if it exists
+            const dashboard = document.querySelector('.container > .page:last-child');
+            if (dashboard && dashboard.innerHTML.includes('Welcome to Your Health Dashboard')) {
+                dashboard.remove();
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.innerHTML = `
+                <button class="nav-btn" onclick="showPage('landing')">Home</button>
+                <button class="nav-btn" onclick="showPage('login')">Login</button>
+                <button class="nav-btn primary" onclick="showPage('register')">Sign Up</button>
+            `;
+            
+            showPage('landing');
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login validation
+            if (email && password.length >= 6) {
+                currentUser = { 
+                    email: email, 
+                    name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                    id: Math.floor(Math.random() * 1000) + 1
+                };
+                
+                // Update navigation to show user is logged in
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.innerHTML = `
+                    <button class="nav-btn" onclick="showPage('doctors')">Find Doctors</button>
+                    <button class="nav-btn" onclick="showPage('subscription')">Plans</button>
+                    <button class="nav-btn" onclick="resetSystem()">Logout</button>
+                `;
+                
+                alert(`Welcome back, ${currentUser.name}! Please select a doctor.`);
+                showPage('doctors');
+            } else {
+                alert('Please enter valid credentials (password must be at least 6 characters)');
+            }
+        });
+
+        // Register form handler
+        function initializeFormHandlers() {
+            const registerForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+            
+            if (registerForm) {
+                registerForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const userData = Object.fromEntries(formData.entries());
+                    
+                    // Validation
+                    if (!userData.name || userData.name.trim().length < 2) {
+                        alert('Please enter a valid full name (at least 2 characters)');
+                        return;
+                    }
+                    
+                    if (!userData.email || !isValidEmail(userData.email)) {
+                        alert('Please enter a valid email address');
+                        return;
+                    }
+                    
+                    if (!userData.phone || userData.phone.length < 10) {
+                        alert('Please enter a valid phone number');
+                        return;
+                    }
+                    
+                    if (!userData.password || userData.password.length < 6) {
+                        alert('Password must be at least 6 characters long');
+                        return;
+                    }
+                    
+                    // Simulate registration success
+                    currentUser = {
+                        ...userData,
+                        id: Math.floor(Math.random() * 1000) + 1
+                    };
+                    
+                    // Update navigation to logged-in state
+                    updateNavigation(true);
+                    
+                    alert(`🎉 Registration successful! Welcome ${userData.name}!\n\nYou can now browse our doctors and choose a subscription plan.`);
+                    showPage('doctors');
+                });
+            }
+            
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const email = document.getElementById('loginEmail').value;
+                    const password = document.getElementById('loginPassword').value;
+                    
+                    // Validation
+                    if (!email || !isValidEmail(email)) {
+                        alert('Please enter a valid email address');
+                        return;
+                    }
+                    
+                    if (!password || password.length < 6) {
+                        alert('Password must be at least 6 characters long');
+                        return;
+                    }
+                    
+                    // Simulate login success
+                    currentUser = { 
+                        email: email, 
+                        name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1),
+                        id: Math.floor(Math.random() * 1000) + 1
+                    };
+                    
+                    // Update navigation to logged-in state
+                    updateNavigation(true);
+                    
+                    alert(`Welcome back, ${currentUser.name}! Please select a doctor.`);
+                    showPage('doctors');
+                });
+            }
+        }
+        
+        // Email validation helper
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // Update navigation based on login status
+        function updateNavigation(isLoggedIn) {
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (isLoggedIn) {
+                navLinks.innerHTML = `
+                    <button class="nav-btn" onclick="showPage('doctors')">Find Doctors</button>
+                    <button class="nav-btn" onclick="showPage('subscription')">Plans</button>
+                    <span style="color: #667eea; font-weight: 500; padding: 8px 15px;">Hello, ${currentUser.name}</span>
+                    <button class="nav-btn" onclick="resetSystem()">Logout</button>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <button class="nav-btn" onclick="showPage('landing')">Home</button>
+                    <button class="nav-btn" onclick="showPage('login')">Login</button>
+                    <button class="nav-btn primary" onclick="showPage('register')">Sign Up</button>
+                `;
+            }
+        }
+
+        // Add event listeners for search and filter
+        document.addEventListener('DOMContentLoaded', function() {
+            const doctorSearch = document.getElementById('doctorSearch');
+            const specialtyFilter = document.getElementById('specialtyFilter');
+            
+            if (doctorSearch) {
+                doctorSearch.addEventListener('input', filterDoctors);
+            }
+            if (specialtyFilter) {
+                specialtyFilter.addEventListener('change', filterDoctors);
+            }
+            
+            loadDoctors();
+        });
+
+        // Search and filter doctors
+        function filterDoctors() {
+            const searchTerm = document.getElementById('doctorSearch').value.toLowerCase();
+            const selectedSpecialty = document.getElementById('specialtyFilter').value;
+            
+            const filteredDoctors = doctors.filter(doctor => {
+                const matchesSearch = doctor.name.toLowerCase().includes(searchTerm) || 
+                                    doctor.specialty.toLowerCase().includes(searchTerm);
+                const matchesSpecialty = !selectedSpecialty || doctor.specialty === selectedSpecialty;
+                
+                return matchesSearch && matchesSpecialty;
+            });
+            
+            const doctorsGrid = document.getElementById('doctorsGrid');
+            doctorsGrid.innerHTML = '';
+            
+            filteredDoctors.forEach(doctor => {
+                const doctorCard = createDoctorCard(doctor);
+                doctorsGrid.appendChild(doctorCard);
+            });
+        }
+
+        // Select subscription plan
+        function selectPlan(planType, price) {
+            if (!selectedDoctor) {
+                alert('Please select a doctor first!');
+                showPage('doctors');
+                return;
+            }
+            
+            // Simulate subscription process
+            alert(`Successfully subscribed to ${planType.toUpperCase()} plan with ${selectedDoctor.name} for ${price}/month!`);
+            
+            // Here you would normally process payment and create subscription
+            console.log('Subscription Data:', {
+                doctor: selectedDoctor,
+                plan: planType,
+                price: price,
+                user: currentUser
+            });
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login (in real app, validate against database)
+            if (email && password) {
+                currentUser = { email: email, name: 'John Doe' };
+                alert('Login successful! Please select a doctor.');
+                showPage('doctors');
+            }
+        });
+
+        // Register form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const userData = Object.fromEntries(formData.entries());
+            
+            // Simulate registration (in real app, save to database)
+            currentUser = userData;
+            alert('Registration successful! Please select a doctor.');
+            showPage('doctors');
+        });
+
+        // Add event listeners for search and filter
+        document.getElementById('doctorSearch').addEventListener('input', filterDoctors);
+        document.getElementById('specialtyFilter').addEventListener('change', filterDoctors);
+
+        // Initialize doctors when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDoctors();
+        });
+    </script>
+
+    <!-- PHP Backend Code -->
+    <script type="text/plain" id="php-database-schema">
+-- Complete Database Schema (database.sql)
+CREATE DATABASE IF NOT EXISTS doctor_subscription;
+USE doctor_subscription;
+
+-- Users Table
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    date_of_birth DATE,
+    address TEXT,
+    emergency_contact VARCHAR(100),
+    emergency_phone VARCHAR(20),
+    medical_history TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Doctors Table
+CREATE TABLE doctors (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    specialty VARCHAR(100) NOT NULL,
+    experience_years INT NOT NULL,
+    rating DECIMAL(2,1) DEFAULT 0,
+    total_reviews INT DEFAULT 0,
+    consultation_fee DECIMAL(10,2) NOT NULL,
+    education VARCHAR(200),
+    languages JSON,
+    bio TEXT,
+    availability_status ENUM('available', 'busy', 'offline') DEFAULT 'available',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Subscription Plans Table
+CREATE TABLE subscription_plans (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    duration_months INT DEFAULT 1,
+    features JSON,
+    max_consultations INT,
+    video_consultations_included BOOLEAN DEFAULT FALSE,
+    prescription_services BOOLEAN DEFAULT FALSE,
+    emergency_support BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- User Subscriptions Table
+CREATE TABLE user_subscriptions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    doctor_id INT NOT NULL,
+    plan_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    status ENUM('active', 'expired', 'cancelled', 'pending') DEFAULT 'pending',
+    payment_status ENUM('pending', 'completed', 'failed') DEFAULT 'pending',
+    total_amount DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE,
+    FOREIGN KEY (plan_id) REFERENCES subscription_plans(id) ON DELETE CASCADE
+);
+
+-- Consultations Table
+CREATE TABLE consultations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    subscription_id INT NOT NULL,
+    user_id INT NOT NULL,
+    doctor_id INT NOT NULL,
+    type ENUM('chat', 'video', 'phone', 'email') NOT NULL,
+    status ENUM('scheduled', 'in_progress', 'completed', 'cancelled') DEFAULT 'scheduled',
+    scheduled_at DATETIME,
+    duration_minutes INT,
+    consultation_notes TEXT,
+    prescription_issued BOOLEAN DEFAULT FALSE,
+    follow_up_required BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (subscription_id) REFERENCES user_subscriptions(id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (doctor_id) REFERENCES doctors(id) ON DELETE CASCADE
+);
+
+-- Payments Table
+CREATE TABLE payments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    subscription_id INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50) NOT NULL,
+    transaction_id VARCHAR(100) UNIQUE,
+    gateway_response JSON,
+    status ENUM('pending', 'completed', 'failed', 'refunded') DEFAULT 'pending',
+    payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (subscription_id) REFERENCES user_subscriptions(id) ON DELETE CASCADE
+);
+
+-- Insert Sample Data
+INSERT INTO doctors (name, specialty, experience_years, rating, total_reviews, consultation_fee, education, languages) VALUES
+('Dr. Sarah Johnson', 'cardiology', 15, 4.9, 234, 50.00, 'Harvard Medical School', JSON_ARRAY('English', 'Spanish')),
+('Dr. Michael Chen', 'dermatology', 12, 4.8, 187, 45.00, 'Stanford Medical School', JSON_ARRAY('English', 'Mandarin')),
+('Dr. Emily Rodriguez', 'pediatrics', 10, 4.9, 312, 55.00, 'Johns Hopkins University', JSON_ARRAY('English', 'Spanish', 'Portuguese')),
+('Dr. David Kumar', 'neurology', 18, 4.7, 156, 65.00, 'Mayo Clinic College', JSON_ARRAY('English', 'Hindi')),
+('Dr. Lisa Thompson', 'psychiatry', 14, 4.8, 203, 60.00, 'UCLA Medical Center', JSON_ARRAY('English')),
+('Dr. James Wilson', 'general', 20, 4.6, 445, 40.00, 'Columbia University', JSON_ARRAY('English', 'French'));
+
+INSERT INTO subscription_plans (name, price, features, max_consultations, video_consultations_included, prescription_services, emergency_support) VALUES
+('basic', 29.00, JSON_ARRAY('24/7 Chat Support', 'Basic Health Monitoring', 'Monthly Health Reports', 'Email Consultations'), 5, FALSE, FALSE, FALSE),
+('professional', 79.00, JSON_ARRAY('24/7 Chat Support', 'Advanced Health Monitoring', 'Weekly Health Reports', 'Email & Phone Consultations', 'Video Consultations', 'Basic Prescription Services'), 10, TRUE, TRUE, FALSE),
+('premium', 129.00, JSON_ARRAY('24/7 Priority Support', 'Premium Health Monitoring', 'Real-time Health Alerts', 'Unlimited Consultations', 'Unlimited Video Calls', 'Full Prescription Services', '24/7 Emergency Support'), -1, TRUE, TRUE, TRUE);
+    </script>
+
+    <script type="text/plain" id="php-config">
+// config.php
+<?php
+session_start();
+
+$host = 'localhost';
+$dbname = 'doctor_subscription';
+$username = 'root';
+$password = '';
+
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+} catch(PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
+}
+
+// CORS headers for AJAX requests
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE');
+header('Access-Control-Allow-Headers: Content-Type');
+?>
+    </script>
+
+    <script type="text/plain" id="php-auth">
+// auth.php
+<?php
+require_once 'config.php';
+
+class AuthManager {
+    private $pdo;
+    
+    public function __construct($pdo) {
+        $this->pdo = $pdo;
+    }
+    
+    public function register($userData) {
+        // Check if email already exists
+        $checkStmt = $this->pdo->prepare("SELECT id FROM users WHERE email = ?");
+        $checkStmt->execute([$userData['email']]);
+        
+        if ($checkStmt->fetch()) {
+            throw new Exception("Email already registered");
+        }
+        
+        // Insert new user
+        $sql = "INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)";
+        $stmt = $this->pdo->prepare($sql);
+        
+        $passwordHash = password_hash($userData['password'], PASSWORD_DEFAULT);
+        
+        $result = $stmt->execute([
+            $userData['name'],
+            $userData['email'],
+            $userData['phone'],
+            $passwordHash
+        ]);
+        
+        if ($result) {
+            return $this->pdo->lastInsertId();
+        }
+        
+        throw new Exception("Registration failed");
+    }
+    
+    public function login($email, $password) {
+        $sql = "SELECT id, full_name, email, password_hash FROM users WHERE email = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$email]);
+        
+        $user = $stmt->fetch();
+        
+        if ($user && password_verify($password, $user['password_hash'])) {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_name'] = $user['full_name'];
+            $_SESSION['user_email'] = $user['email'];
+            
+            unset($user['password_hash']); // Don't return password hash
+            return $user;
+        }
+        
+        throw new Exception("Invalid email or password");
+    }
+    
+    public function logout() {
+        session_destroy();
+        return true;
+    }
+    
+    public function isLoggedIn() {
+        return isset($_SESSION['user_id']);
+    }
+    
+    public function getCurrentUser() {
+        if ($this->isLoggedIn()) {
+            return [
+                'id' => $_SESSION['user_id'],
+                'name' => $_SESSION['user_name'],
+                'email' => $_SESSION['user_email']
+            ];
+        }
+        return null;
+    }
+}
+
+// Handle API requests
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json');
+    
+    $auth = new AuthManager($pdo);
+    $input = json_decode(file_get_contents('php://input'), true);
+    
+    try {
+        switch ($input['action']) {
+            case 'register':
+                $userId = $auth->register($input['userData']);
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Registration successful',
+                    'userId' => $userId
+                ]);
+                break;
+                
+            case 'login':
+                $user = $auth->login($input['email'], $input['password']);
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Login successful',
+                    'user' => $user
+                ]);
+                break;
+                
+            case 'logout':
+                $auth->logout();
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Logged out successfully'
+                ]);
+                break;
+                
+            case 'check_session':
+                $user = $auth->getCurrentUser();
+                echo json_encode([
+                    'success' => true,
+                    'logged_in' => $auth->isLoggedIn(),
+                    'user' => $user
+                ]);
+                break;
+        }
+    } catch (Exception $e) {
+        echo json_encode([
+            'success' => false,
+            'message' => $e->getMessage()
+        ]);
+    }
+}
+?>
+    </script>
+
+    <script type="text/plain" id="php-doctors">
+// doctors.php
+<?php
+require_once 'config.php';
+
+class DoctorManager {
+    private $pdo;
+    
+    public function __construct($pdo) {
+        $this->pdo = $pdo;
+    }
+    
+    public function getAllDoctors($specialty = null, $search = null) {
+        $sql = "SELECT * FROM doctors WHERE 1=1";
+        $params = [];
+        
+        if ($specialty) {
+            $sql .= " AND specialty = ?";
+            $params[] = $specialty;
+        }
+        
+        if ($search) {
+            $sql .= " AND (name LIKE ? OR specialty LIKE ?)";
+            $params[] = "%$search%";
+            $params[] = "%$search%";
+        }
+        
+        $sql .= " ORDER BY rating DESC, total_reviews DESC";
+        
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
+        
+        return $stmt->fetchAll();
+    }
+    
+    public function getDoctorById($doctorId) {
+        $sql = "SELECT * FROM doctors WHERE id = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$doctorId]);
+        
+        return $stmt->fetch();
+    }
+    
+    public function updateDoctorAvailability($doctorId, $status) {
+        $sql = "UPDATE doctors SET availability_status = ? WHERE id = ?";
+        $stmt = $this->pdo->prepare($sql);
+        
+        return $stmt->execute([$status, $doctorId]);
+    }
+    
+    public function getDoctorsBySpecialty($specialty) {
+        return $this->getAllDoctors($specialty);
+    }
+}
+
+// Handle API requests
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    header('Content-Type: application/json');
+    
+    $doctorManager = new DoctorManager($pdo);
+    
+    try {
+        $specialty = $_GET['specialty'] ?? null;
+        $search = $_GET['search'] ?? null;
+        $doctorId = $_GET['doctor_id'] ?? null;
+        
+        if ($doctorId) {
+            $doctor = $doctorManager->getDoctorById($doctorId);
+            echo json_encode([
+                'success' => true,
+                'doctor' => $doctor
+            ]);
+        } else {
+            $doctors = $doctorManager->getAllDoctors($specialty, $search);
+            echo json_encode([
+                'success' => true,
+                'doctors' => $doctors
+            ]);
+        }
+    } catch (Exception $e) {
+        echo json_encode([
+            'success' => false,
+            'message' => $e->getMessage()
+        ]);
+    }
+}
+?>
+    </script>
+
+    <script type="text/plain" id="php-subscription">
+// subscription.php
+<?php
+require_once 'config.php';
+require_once 'auth.php';
+
+class SubscriptionManager {
+    private $pdo;
+    
+    public function __construct($pdo) {
+        $this->pdo = $pdo;
+    }
+    
+    public function getSubscriptionPlans() {
+        $sql = "SELECT * FROM subscription_plans ORDER BY price ASC";
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll();
+    }
+    
+    public function createSubscription($userId, $doctorId, $planId, $paymentMethod = 'credit_card') {
+        // Get plan details
+        $planStmt = $this->pdo->prepare("SELECT * FROM subscription_plans WHERE id = ?");
+        $planStmt->execute([$planId]);
+        $plan = $planStmt->fetch();
+        
+        if (!$plan) {
+            throw new Exception("Subscription plan not found");
+        }
+        
+        // Check if doctor exists and is available
+        $doctorStmt = $this->pdo->prepare("SELECT * FROM doctors WHERE id = ? AND availability_status = 'available'");
+        $doctorStmt->execute([$doctorId]);
+        $doctor = $doctorStmt->fetch();
+        
+        if (!$doctor) {
+            throw new Exception("Doctor not available");
+        }
+        
+        $startDate = date('Y-m-d');
+        $endDate = date('Y-m-d', strtotime("+{$plan['duration_months']} months"));
+        
+        // Create subscription
+        $sql = "INSERT INTO user_subscriptions (user_id, doctor_id, plan_id, start_date, end_date, status, total_amount) 
+                VALUES (?, ?, ?, ?, ?, 'active', ?)";
+        
+        $stmt = $this->pdo->prepare($sql);
+        $result = $stmt->execute([
+            $userId,
+            $doctorId,
+            $planId,
+            $startDate,
+            $endDate,
+            $plan['price']
+        ]);
+        
+        if ($result) {
+            return $this->pdo->lastInsertId();
+        }
+        
+        throw new Exception("Failed to create subscription");
+    }
+    
+    public function processPayment($subscriptionId, $amount, $paymentMethod, $gatewayData = []) {
+        // Simulate payment processing
+        $transactionId = 'txn_' . uniqid() . '_' . time();
+        
+        $sql = "INSERT INTO payments (subscription_id, amount, payment_method, transaction_id, gateway_response, status) 
+                VALUES (?, ?, ?, ?, ?, 'completed')";
+        
+        $stmt = $this->pdo->prepare($sql);
+        $result = $stmt->execute([
+            $subscriptionId,
+            $amount,
+            $paymentMethod,
+            $transactionId,
+            json_encode($gatewayData)
+        ]);
+        
+        if ($result) {
+            // Update subscription payment status
+            $updateSql = "UPDATE user_subscriptions SET payment_status = 'completed' WHERE id = ?";
+            $updateStmt = $this->pdo->prepare($updateSql);
+            $updateStmt->execute([$subscriptionId]);
+            
+            return $transactionId;
+        }
+        
+        throw new Exception("Payment processing failed");
+    }
+    
+    public function getUserSubscriptions($userId) {
+        $sql = "SELECT us.*, sp.name as plan_name, sp.features, d.name as doctor_name, d.specialty 
+                FROM user_subscriptions us 
+                JOIN subscription_plans sp ON us.plan_id = sp.id 
+                JOIN doctors d ON us.doctor_id = d.id 
+                WHERE us.user_id = ? 
+                ORDER BY us.created_at DESC";
+        
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$userId]);
+        return $stmt->fetchAll();
+    }
+    
+    public function cancelSubscription($subscriptionId, $userId) {
+        // Verify subscription belongs to user
+        $checkSql = "SELECT id FROM user_subscriptions WHERE id = ? AND user_id = ?";
+        $checkStmt = $this->pdo->prepare($checkSql);
+        $checkStmt->execute([$subscriptionId, $userId]);
+        
+        if (!$checkStmt->fetch()) {
+            throw new Exception("Subscription not found or access denied");
+        }
+        
+        $sql = "UPDATE user_subscriptions SET status = 'cancelled' WHERE id = ?";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([$subscriptionId]);
+    }
+    
+    public function scheduleConsultation($subscriptionId, $consultationType, $scheduledAt) {
+        // Verify subscription is active
+        $subSql = "SELECT * FROM user_subscriptions WHERE id = ? AND status = 'active'";
+        $subStmt = $this->pdo->prepare($subSql);
+        $subStmt->execute([$subscriptionId]);
+        $subscription = $subStmt->fetch();
+        
+        if (!$subscription) {
+            throw new Exception("Invalid or inactive subscription");
+        }
+        
+        $sql = "INSERT INTO consultations (subscription_id, user_id, doctor_id, type, scheduled_at, status) 
+                VALUES (?, ?, ?, ?, ?, 'scheduled')";
+        
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            $subscriptionId,
+            $subscription['user_id'],
+            $subscription['doctor_id'],
+            $consultationType,
+            $scheduledAt
+        ]);
+    }
+}
+
+// Handle API requests
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json');
+    
+    $auth = new AuthManager($pdo);
+    $subscriptionManager = new SubscriptionManager($pdo);
+    $input = json_decode(file_get_contents('php://input'), true);
+    
+    try {
+        // Check if user is logged in for protected endpoints
+        if (!$auth->isLoggedIn() && in_array($input['action'], ['create_subscription', 'get_user_subscriptions', 'cancel_subscription'])) {
+            throw new Exception("Authentication required");
+        }
+        
+        switch ($input['action']) {
+            case 'get_plans':
+                $plans = $subscriptionManager->getSubscriptionPlans();
+                echo json_encode([
+                    'success' => true,
+                    'plans' => $plans
+                ]);
+                break;
+                
+            case 'create_subscription':
+                $userId = $_SESSION['user_id'];
+                $subscriptionId = $subscriptionManager->createSubscription(
+                    $userId,
+                    $input['doctorId'],
+                    $input['planId']
+                );
+                
+                // Process payment
+                $transactionId = $subscriptionManager->processPayment(
+                    $subscriptionId,
+                    $input['amount'],
+                    $input['paymentMethod'] ?? 'credit_card',
+                    $input['paymentData'] ?? []
+                );
+                
+                echo json_encode([
+                    'success' => true,
+                    'message' => 'Subscription created successfully',
+                    'subscriptionId' => $subscriptionId,
+                    'transactionId' => $transactionId
+                ]);
+                break;
+                
+            case 'get_user_subscriptions':
+                $userId = $_SESSION['user_id'];
+                $subscriptions = $subscriptionManager->getUserSubscriptions($userId);
+                echo json_encode([
+                    'success' => true,
+                    'subscriptions' => $subscriptions
+                ]);
+                break;
+                
+            case 'cancel_subscription':
+                $userId = $_SESSION['user_id'];
+                $result = $subscriptionManager->cancelSubscription($input['subscriptionId'], $userId);
+                echo json_encode([
+                    'success' => $result,
+                    'message' => $result ? 'Subscription cancelled successfully' : 'Failed to cancel subscription'
+                ]);
+                break;
+                
+            case 'schedule_consultation':
+                $result = $subscriptionManager->scheduleConsultation(
+                    $input['subscriptionId'],
+                    $input['type'],
+                    $input['scheduledAt']
+                );
+                echo json_encode([
+                    'success' => $result,
+                    'message' => $result ? 'Consultation scheduled successfully' : 'Failed to schedule consultation'
+                ]);
+                break;
+        }
+    } catch (Exception $e) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'message' => $e->getMessage()
+        ]);
+    }
+}
+?>
+    </script>
+
+    <script type="text/plain" id="php-api">
+// api.php - Main API endpoint handler
+<?php
+require_once 'config.php';
+require_once 'auth.php';
+require_once 'doctors.php';
+require_once 'subscription.php';
+
+// Set content type
+header('Content-Type: application/json');
+
+// Get request method and data
+$method = $_SERVER['REQUEST_METHOD'];
+$input = json_decode(file_get_contents('php://input'), true);
+
+$auth = new AuthManager($pdo);
+$doctorManager = new DoctorManager($pdo);
+$subscriptionManager = new SubscriptionManager($pdo);
+
+try {
+    switch ($method) {
+        case 'GET':
+            // Handle GET requests
+            if (isset($_GET['endpoint'])) {
+                switch ($_GET['endpoint']) {
+                    case 'doctors':
+                        $specialty = $_GET['specialty'] ?? null;
+                        $search = $_GET['search'] ?? null;
+                        $doctors = $doctorManager->getAllDoctors($specialty, $search);
+                        echo json_encode(['success' => true, 'doctors' => $doctors]);
+                        break;
+                        
+                    case 'plans':
+                        $plans = $subscriptionManager->getSubscriptionPlans();
+                        echo json_encode(['success' => true, 'plans' => $plans]);
+                        break;
+                        
+                    case 'user_subscriptions':
+                        if (!$auth->isLoggedIn()) {
+                            throw new Exception("Authentication required");
+                        }
+                        $subscriptions = $subscriptionManager->getUserSubscriptions($_SESSION['user_id']);
+                        echo json_encode(['success' => true, 'subscriptions' => $subscriptions]);
+                        break;
+                }
+            }
+            break;
+            
+        case 'POST':
+            // Handle POST requests based on action
+            $action = $input['action'] ?? '';
+            
+            switch ($action) {
+                case 'register':
+                    $userId = $auth->register($input['userData']);
+                    echo json_encode(['success' => true, 'userId' => $userId, 'message' => 'Registration successful']);
+                    break;
+                    
+                case 'login':
+                    $user = $auth->login($input['email'], $input['password']);
+                    echo json_encode(['success' => true, 'user' => $user, 'message' => 'Login successful']);
+                    break;
+                    
+                case 'create_subscription':
+                    if (!$auth->isLoggedIn()) {
+                        throw new Exception("Authentication required");
+                    }
+                    
+                    $subscriptionId = $subscriptionManager->createSubscription(
+                        $_SESSION['user_id'],
+                        $input['doctorId'],
+                        $input['planId']
+                    );
+                    
+                    $transactionId = $subscriptionManager->processPayment(
+                        $subscriptionId,
+                        $input['amount'],
+                        $input['paymentMethod'] ?? 'credit_card'
+                    );
+                    
+                    echo json_encode([
+                        'success' => true,
+                        'subscriptionId' => $subscriptionId,
+                        'transactionId' => $transactionId,
+                        'message' => 'Subscription created successfully'
+                    ]);
+                    break;
+                    
+                default:
+                    throw new Exception("Invalid action");
+            }
+            break;
+            
+        default:
+            throw new Exception("Method not allowed");
+    }
+    
+} catch (Exception $e) {
+    http_response_code(400);
+    echo json_encode([
+        'success' => false,
+        'message' => $e->getMessage()
+    ]);
+}
+?>
+    </script>
+
+    <script type="text/plain" id="installation-guide">
+# Installation and Setup Guide
+
+## 1. Database Setup
+1. Create MySQL database: `doctor_subscription`
+2. Run the SQL schema from the `php-database-schema` section
+3. Update database credentials in `config.php`
+
+## 2. File Structure
+```
+project/
+├── index.html (main HTML file)
+├── config.php
+├── auth.php
+├── doctors.php
+├── subscription.php
+└── api.php
+```
+
+## 3. PHP Configuration
+- Ensure PHP 7.4+ is installed
+- Enable PDO MySQL extension
+- Configure session settings
+- Set up proper error reporting
+
+## 4. Security Considerations
+- Use HTTPS in production
+- Implement CSRF protection
+- Add rate limiting for API endpoints
+- Validate and sanitize all inputs
+- Use prepared statements (already implemented)
+
+## 5. Payment Integration
+- Integrate with Stripe, PayPal, or other payment gateways
+- Add webhook handlers for payment confirmations
+- Implement refund functionality
+- Add payment history tracking
+
+## 6. Additional Features to Implement
+- Email notifications for appointments
+- SMS reminders
+- File upload for medical documents
+- Real-time chat system
+- Video calling integration
+- Mobile app API endpoints
+    </script>
+</body>
+</html>
